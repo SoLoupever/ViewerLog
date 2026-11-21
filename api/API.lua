@@ -171,6 +171,8 @@ end
 local pub = _G.ViewerLogAPI
 pub.API_VERSION                 = ns.API_VERSION
 pub.L                           = ns.L
+pub.GetLang                     = ns.GetLang
+pub.NewTranslator               = ns.NewTranslator
 pub.IsReady                     = ns.IsReady
 pub.IsRealm                     = ns.IsRealm
 pub.OpenOptionsPanel            = ns.OpenOptionsPanel

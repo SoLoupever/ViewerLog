@@ -86,6 +86,7 @@ ns.locales["enUS"] = {
     DEP_REMINDER         = "Reminders |cff4ade80(ViewerLog_Reminder)|r",
     -- AltViewerLog column (right)
     DEP_AVL_CORE         = "AltViewerLog |cff4da6ff(core)|r",
+    DEP_AVL_INVENTORY    = "Inventory |cffb45cff(AltViewerLog_Inventory)|r",
     DEP_AVL_GUILD        = "Guild |cff4a9eff(AltViewerLog_GuildeLog)|r",
     DEP_AVL_REPUT        = "Reputations |cffb45cff(AltViewerLog_Reput)|r",
     DEP_AVL_PROF         = "Professions |cff4ade80(AltViewerLog_Professions)|r",

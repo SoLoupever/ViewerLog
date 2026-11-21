@@ -88,6 +88,7 @@ ns.locales["frFR"] = {
     DEP_REMINDER         = "Rappels |cff4ade80(ViewerLog_Reminder)|r",
     -- Colonne AltViewerLog (droite)
     DEP_AVL_CORE         = "AltViewerLog |cff4da6ff(cœur)|r",
+    DEP_AVL_INVENTORY    = "Inventaire |cffb45cff(AltViewerLog_Inventory)|r",
     DEP_AVL_GUILD        = "Guilde |cff4a9eff(AltViewerLog_GuildeLog)|r",
     DEP_AVL_REPUT        = "Réputations |cffb45cff(AltViewerLog_Reput)|r",
     DEP_AVL_PROF         = "Métiers |cff4ade80(AltViewerLog_Professions)|r",
@@ -114,11 +115,4 @@ ns.locales["frFR"] = {
     VL_OPEN_SETTINGS_BTN = "Ouvrir les paramètres ViewerLog",
 }
 
--- Traduction : langue choisie dans AltViewerLog si dispo, sinon celle du client.
-function ns.L(key)
-    local lang = (_G.AltViewerLogDB and _G.AltViewerLogDB.settings
-                  and _G.AltViewerLogDB.settings.lang)
-                 or GetLocale()
-    local t = ns.locales[lang] or ns.locales["frFR"]
-    return t[key] or ("[VL:" .. key .. "]")
-end
+ns.L = ns.NewTranslator("VL", ns.locales)
