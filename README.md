@@ -1,4 +1,3 @@
-
 <p align="center">
   <a href="https://github.com/SoLoupever/ViewerLog"><img src="https://media.forgecdn.net/attachments/description/1566052/description_125fe186-3581-4ec5-8929-15b5d8f93f4e.png" width="32%" alt="GitHub"></a>
   <a href="https://www.curseforge.com/wow/addons/viewerlog"><img src="https://media.forgecdn.net/attachments/description/1566052/description_0b78121a-a325-47da-8ef4-f0f56cfeb301.png" width="32%" alt="CurseForge"></a>
@@ -55,14 +54,11 @@ ViewerLog is divided into independent modules. This allows other addons to insta
 
 ### ViewerLog-Inventory
 
-<table>
-<tr>
-<td width="200" align="center" valign="middle">
-<a href="https://www.curseforge.com/wow/addons/viewerlog-inventory">
-<img src="https://media.forgecdn.net/attachments/description/1566052/description_b10a17fb-544a-4e37-835d-ee61ec5a50a2.png" width="180">
-</a>
-</td>
-<td valign="middle">
+<p>
+  <a href="https://www.curseforge.com/wow/addons/viewerlog-inventory">
+    <img src="https://media.forgecdn.net/attachments/description/1566052/description_b10a17fb-544a-4e37-835d-ee61ec5a50a2.png" alt="ViewerLog-Inventory">
+  </a>
+</p>
 
 **Dependencies:**
 
@@ -77,20 +73,13 @@ It provides the data and functionality needed to track items across your charact
 
 [View ViewerLog-Inventory on CurseForge](https://www.curseforge.com/wow/addons/viewerlog-inventory)
 
-</td>
-</tr>
-</table>
-
 ### ViewerLog-Character
 
-<table>
-<tr>
-<td width="200" align="center" valign="middle">
-<a href="https://www.curseforge.com/wow/addons/viewerlog-character">
-<img src="https://media.forgecdn.net/attachments/description/1566052/description_6401afdf-a4fb-48c5-8b43-8967f506e15c.png" width="180">
-</a>
-</td>
-<td valign="middle">
+<p>
+  <a href="https://www.curseforge.com/wow/addons/viewerlog-character">
+    <img src="https://media.forgecdn.net/attachments/description/1566052/description_6401afdf-a4fb-48c5-8b43-8967f506e15c.png" alt="ViewerLog-Character">
+  </a>
+</p>
 
 **Dependencies:**
 
@@ -108,20 +97,13 @@ Handles character-related information, including:
 
 [View ViewerLog-Character on CurseForge](https://www.curseforge.com/wow/addons/viewerlog-character)
 
-</td>
-</tr>
-</table>
-
 ### ViewerLog-Professions
 
-<table>
-<tr>
-<td width="200" align="center" valign="middle">
-<a href="https://www.curseforge.com/wow/addons/viewerlog-professions">
-<img src="https://media.forgecdn.net/attachments/description/1566052/description_5e9312f0-4cf6-4eb9-863b-2dfc72f0f0b3.png" width="180">
-</a>
-</td>
-<td valign="middle">
+<p>
+  <a href="https://www.curseforge.com/wow/addons/viewerlog-professions">
+    <img src="https://media.forgecdn.net/attachments/description/1566052/description_5e9312f0-4cf6-4eb9-863b-2dfc72f0f0b3.png" alt="ViewerLog-Professions">
+  </a>
+</p>
 
 **Dependencies:**
 
@@ -134,10 +116,6 @@ Handles profession and recipe data across all supported expansions.
 It includes profession scanning for every character, recipe collection and organization by expansion, as well as housing recipes and decorations.
 
 [View ViewerLog-Professions on CurseForge](https://www.curseforge.com/wow/addons/viewerlog-professions)
-
-</td>
-</tr>
-</table>
 
 **You don't need to install every module.** Simply install the dependencies required by the features or addons you want to use.
 
@@ -212,14 +190,11 @@ ViewerLog est organisé en plusieurs modules indépendants. Cette architecture p
 
 ### ViewerLog-Inventory
 
-<table>
-<tr>
-<td width="200" align="center" valign="middle">
-<a href="https://www.curseforge.com/wow/addons/viewerlog-inventory">
-<img src="https://media.forgecdn.net/attachments/description/1566052/description_b10a17fb-544a-4e37-835d-ee61ec5a50a2.png" width="180">
-</a>
-</td>
-<td valign="middle">
+<p>
+  <a href="https://www.curseforge.com/wow/addons/viewerlog-inventory">
+    <img src="https://media.forgecdn.net/attachments/description/1566052/description_b10a17fb-544a-4e37-835d-ee61ec5a50a2.png" alt="ViewerLog-Inventory">
+  </a>
+</p>
 
 **Dépendances :**
 
@@ -234,20 +209,13 @@ Il fournit les données et fonctionnalités nécessaires au suivi des objets de 
 
 [Voir ViewerLog-Inventory sur CurseForge](https://www.curseforge.com/wow/addons/viewerlog-inventory)
 
-</td>
-</tr>
-</table>
-
 ### ViewerLog-Character
 
-<table>
-<tr>
-<td width="200" align="center" valign="middle">
-<a href="https://www.curseforge.com/wow/addons/viewerlog-character">
-<img src="https://media.forgecdn.net/attachments/description/1566052/description_6401afdf-a4fb-48c5-8b43-8967f506e15c.png" width="180">
-</a>
-</td>
-<td valign="middle">
+<p>
+  <a href="https://www.curseforge.com/wow/addons/viewerlog-character">
+    <img src="https://media.forgecdn.net/attachments/description/1566052/description_6401afdf-a4fb-48c5-8b43-8967f506e15c.png" alt="ViewerLog-Character">
+  </a>
+</p>
 
 **Dépendances :**
 
@@ -265,20 +233,13 @@ Gère les informations liées aux personnages, notamment :
 
 [Voir ViewerLog-Character sur CurseForge](https://www.curseforge.com/wow/addons/viewerlog-character)
 
-</td>
-</tr>
-</table>
-
 ### ViewerLog-Professions
 
-<table>
-<tr>
-<td width="200" align="center" valign="middle">
-<a href="https://www.curseforge.com/wow/addons/viewerlog-professions">
-<img src="https://media.forgecdn.net/attachments/description/1566052/description_5e9312f0-4cf6-4eb9-863b-2dfc72f0f0b3.png" width="180">
-</a>
-</td>
-<td valign="middle">
+<p>
+  <a href="https://www.curseforge.com/wow/addons/viewerlog-professions">
+    <img src="https://media.forgecdn.net/attachments/description/1566052/description_5e9312f0-4cf6-4eb9-863b-2dfc72f0f0b3.png" alt="ViewerLog-Professions">
+  </a>
+</p>
 
 **Dépendances :**
 
@@ -291,10 +252,6 @@ Gère les données des métiers et des recettes de toutes les extensions prises 
 Il comprend le scan des métiers de chaque personnage, la collecte et le classement des recettes par extension, ainsi que les recettes et décorations de Housing.
 
 [Voir ViewerLog-Professions sur CurseForge](https://www.curseforge.com/wow/addons/viewerlog-professions)
-
-</td>
-</tr>
-</table>
 
 **Vous n'avez pas besoin d'installer tous les modules.** Installez simplement les dépendances nécessaires aux fonctionnalités ou aux addons que vous souhaitez utiliser.
 
