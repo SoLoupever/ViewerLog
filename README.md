@@ -6,11 +6,11 @@
 </p>
 
 ***
-&#x20;&#x20;
+[![GitHub](https://media.forgecdn.net/attachments/description/1566052/description_125fe186-3581-4ec5-8929-15b5d8f93f4e.png)](https://github.com/SoLoupever/ViewerLog) [![CurseForge](https://media.forgecdn.net/attachments/description/1566052/description_0b78121a-a325-47da-8ef4-f0f56cfeb301.png)](https://www.curseforge.com/wow/addons/viewerlog) [![Discord](https://media.forgecdn.net/attachments/description/1566052/description_bd3989f6-7dba-43f8-b3ee-89a50a275c41.png)](https://discord.gg/2gfEKGAT46)
 
----
+***
 
-
+![ViewerLog](https://media.forgecdn.net/attachments/description/1566052/description_120e9489-8569-43f5-8e00-fba21663a50c.png)
 
 # ViewerLog – The Core of Your WoW Data Ecosystem
 
@@ -20,7 +20,7 @@ It tracks a wide range of information, from inventory and equipment to reputatio
 
 ViewerLog is also the core behind **AltViewerLog, BagViewerLog, and ProfessionViewerLog**, providing them with a shared data foundation through its modular architecture and API.
 
-
+![ViewerLog](https://media.forgecdn.net/attachments/description/1566052/description_119b078a-daee-44c8-8e88-12c9c11351bf.png)
 
 ## What Does ViewerLog Track?
 
@@ -50,7 +50,7 @@ ViewerLog is also the core behind **AltViewerLog, BagViewerLog, and ProfessionVi
 
 All this information is collected and made available to the addons that need it.
 
-
+![ViewerLog](https://media.forgecdn.net/attachments/description/1566052/description_49b82ac3-60f9-46be-9297-3b7c4c9defca.png)
 
 # A Modular Addon Ecosystem
 
@@ -58,14 +58,14 @@ ViewerLog is divided into independent modules. This allows other addons to insta
 
 ### ViewerLog-Inventory
 
-\<table>
-\<tr>
-\<td width="190" valign="middle" align="center">
-\<a href="[https://www.curseforge.com/wow/addons/viewerlog-inventory](https://www.curseforge.com/wow/addons/viewerlog-inventory)">
-\<img src="[https://media.forgecdn.net/attachments/description/1566052/description_b10a17fb-544a-4e37-835d-ee61ec5a50a2.png](https://media.forgecdn.net/attachments/description/1566052/description_b10a17fb-544a-4e37-835d-ee61ec5a50a2.png)" width="180">
-\</a>
-\</td>
-\<td valign="middle">
+<table>
+<tr>
+<td width="200" align="center" valign="middle">
+<a href="https://www.curseforge.com/wow/addons/viewerlog-inventory">
+<img src="https://media.forgecdn.net/attachments/description/1566052/description_b10a17fb-544a-4e37-835d-ee61ec5a50a2.png" width="180">
+</a>
+</td>
+<td valign="middle">
 
 **Dependencies:**
 
@@ -80,20 +80,20 @@ It provides the data and functionality needed to track items across your charact
 
 [View ViewerLog-Inventory on CurseForge](https://www.curseforge.com/wow/addons/viewerlog-inventory)
 
-\</td>
-\</tr>
-\</table>
+</td>
+</tr>
+</table>
 
 ### ViewerLog-Character
 
-\<table>
-\<tr>
-\<td width="190" valign="middle" align="center">
-\<a href="[https://www.curseforge.com/wow/addons/viewerlog-character](https://www.curseforge.com/wow/addons/viewerlog-character)">
-\<img src="[https://media.forgecdn.net/attachments/description/1566052/description_6401afdf-a4fb-48c5-8b43-8967f506e15c.png](https://media.forgecdn.net/attachments/description/1566052/description_6401afdf-a4fb-48c5-8b43-8967f506e15c.png)" width="180">
-\</a>
-\</td>
-\<td valign="middle">
+<table>
+<tr>
+<td width="200" align="center" valign="middle">
+<a href="https://www.curseforge.com/wow/addons/viewerlog-character">
+<img src="https://media.forgecdn.net/attachments/description/1566052/description_6401afdf-a4fb-48c5-8b43-8967f506e15c.png" width="180">
+</a>
+</td>
+<td valign="middle">
 
 **Dependencies:**
 
@@ -111,20 +111,20 @@ Handles character-related information, including:
 
 [View ViewerLog-Character on CurseForge](https://www.curseforge.com/wow/addons/viewerlog-character)
 
-\</td>
-\</tr>
-\</table>
+</td>
+</tr>
+</table>
 
 ### ViewerLog-Professions
 
-\<table>
-\<tr>
-\<td width="190" valign="middle" align="center">
-\<a href="[https://www.curseforge.com/wow/addons/viewerlog-professions](https://www.curseforge.com/wow/addons/viewerlog-professions)">
-\<img src="[https://media.forgecdn.net/attachments/description/1566052/description_5e9312f0-4cf6-4eb9-863b-2dfc72f0f0b3.png](https://media.forgecdn.net/attachments/description/1566052/description_5e9312f0-4cf6-4eb9-863b-2dfc72f0f0b3.png)" width="180">
-\</a>
-\</td>
-\<td valign="middle">
+<table>
+<tr>
+<td width="200" align="center" valign="middle">
+<a href="https://www.curseforge.com/wow/addons/viewerlog-professions">
+<img src="https://media.forgecdn.net/attachments/description/1566052/description_5e9312f0-4cf6-4eb9-863b-2dfc72f0f0b3.png" width="180">
+</a>
+</td>
+<td valign="middle">
 
 **Dependencies:**
 
@@ -138,13 +138,13 @@ It includes profession scanning for every character, recipe collection and organ
 
 [View ViewerLog-Professions on CurseForge](https://www.curseforge.com/wow/addons/viewerlog-professions)
 
-\</td>
-\</tr>
-\</table>
+</td>
+</tr>
+</table>
 
 **You don't need to install every module.** Simply install the dependencies required by the features or addons you want to use.
 
-
+![ViewerLog](https://media.forgecdn.net/attachments/description/1566052/description_43f8d2e0-cec9-4acd-a41b-93795fb9a79a.png)
 
 # Developer API – Build on ViewerLog
 
@@ -165,9 +165,9 @@ Whether you're developing an inventory tool, a character manager, a profession a
 
 **ViewerLog is the core. Your addon decides what to do with the data.**
 
----
+***
 
-
+![ViewerLog](https://media.forgecdn.net/attachments/description/1566052/description_120e9489-8569-43f5-8e00-fba21663a50c.png)
 
 # ViewerLog – Le cœur de votre écosystème de données WoW
 
@@ -177,7 +177,7 @@ Il permet de suivre une grande quantité d'informations : inventaires, équipeme
 
 ViewerLog est également le cœur des addons **AltViewerLog, BagViewerLog et ProfessionViewerLog**, auxquels il fournit une base de données commune grâce à son architecture modulaire et à son API.
 
-
+![ViewerLog](https://media.forgecdn.net/attachments/description/1566052/description_119b078a-daee-44c8-8e88-12c9c11351bf.png)
 
 ## Que permet de suivre ViewerLog ?
 
@@ -207,7 +207,7 @@ ViewerLog est également le cœur des addons **AltViewerLog, BagViewerLog et Pro
 
 Toutes ces informations sont collectées et mises à disposition des addons qui en ont besoin.
 
-
+![ViewerLog](https://media.forgecdn.net/attachments/description/1566052/description_49b82ac3-60f9-46be-9297-3b7c4c9defca.png)
 
 # Un écosystème d'addons modulaire
 
@@ -215,14 +215,14 @@ ViewerLog est organisé en plusieurs modules indépendants. Cette architecture p
 
 ### ViewerLog-Inventory
 
-\<table>
-\<tr>
-\<td width="190" valign="middle" align="center">
-\<a href="[https://www.curseforge.com/wow/addons/viewerlog-inventory](https://www.curseforge.com/wow/addons/viewerlog-inventory)">
-\<img src="[https://media.forgecdn.net/attachments/description/1566052/description_b10a17fb-544a-4e37-835d-ee61ec5a50a2.png](https://media.forgecdn.net/attachments/description/1566052/description_b10a17fb-544a-4e37-835d-ee61ec5a50a2.png)" width="180">
-\</a>
-\</td>
-\<td valign="middle">
+<table>
+<tr>
+<td width="200" align="center" valign="middle">
+<a href="https://www.curseforge.com/wow/addons/viewerlog-inventory">
+<img src="https://media.forgecdn.net/attachments/description/1566052/description_b10a17fb-544a-4e37-835d-ee61ec5a50a2.png" width="180">
+</a>
+</td>
+<td valign="middle">
 
 **Dépendances :**
 
@@ -237,11 +237,20 @@ Il fournit les données et fonctionnalités nécessaires au suivi des objets de 
 
 [Voir ViewerLog-Inventory sur CurseForge](https://www.curseforge.com/wow/addons/viewerlog-inventory)
 
-\</td> \</tr> \</table>
+</td>
+</tr>
+</table>
 
 ### ViewerLog-Character
 
-\<table> \<tr> \<td width="190" valign="middle" align="center"> \<a href="[https://www.curseforge.com/wow/addons/viewerlog-character](https://www.curseforge.com/wow/addons/viewerlog-character)"> \<img src="[https://media.forgecdn.net/attachments/description/1566052/description_6401afdf-a4fb-48c5-8b43-8967f506e15c.png](https://media.forgecdn.net/attachments/description/1566052/description_6401afdf-a4fb-48c5-8b43-8967f506e15c.png)" width="180"> \</a> \</td> \<td valign="middle">
+<table>
+<tr>
+<td width="200" align="center" valign="middle">
+<a href="https://www.curseforge.com/wow/addons/viewerlog-character">
+<img src="https://media.forgecdn.net/attachments/description/1566052/description_6401afdf-a4fb-48c5-8b43-8967f506e15c.png" width="180">
+</a>
+</td>
+<td valign="middle">
 
 **Dépendances :**
 
@@ -259,11 +268,20 @@ Gère les informations liées aux personnages, notamment :
 
 [Voir ViewerLog-Character sur CurseForge](https://www.curseforge.com/wow/addons/viewerlog-character)
 
-\</td> \</tr> \</table>
+</td>
+</tr>
+</table>
 
 ### ViewerLog-Professions
 
-\<table> \<tr> \<td width="190" valign="middle" align="center"> \<a href="[https://www.curseforge.com/wow/addons/viewerlog-professions](https://www.curseforge.com/wow/addons/viewerlog-professions)"> \<img src="[https://media.forgecdn.net/attachments/description/1566052/description_5e9312f0-4cf6-4eb9-863b-2dfc72f0f0b3.png](https://media.forgecdn.net/attachments/description/1566052/description_5e9312f0-4cf6-4eb9-863b-2dfc72f0f0b3.png)" width="180"> \</a> \</td> \<td valign="middle">
+<table>
+<tr>
+<td width="200" align="center" valign="middle">
+<a href="https://www.curseforge.com/wow/addons/viewerlog-professions">
+<img src="https://media.forgecdn.net/attachments/description/1566052/description_5e9312f0-4cf6-4eb9-863b-2dfc72f0f0b3.png" width="180">
+</a>
+</td>
+<td valign="middle">
 
 **Dépendances :**
 
@@ -277,11 +295,13 @@ Il comprend le scan des métiers de chaque personnage, la collecte et le classem
 
 [Voir ViewerLog-Professions sur CurseForge](https://www.curseforge.com/wow/addons/viewerlog-professions)
 
-\</td> \</tr> \</table>
+</td>
+</tr>
+</table>
 
 **Vous n'avez pas besoin d'installer tous les modules.** Installez simplement les dépendances nécessaires aux fonctionnalités ou aux addons que vous souhaitez utiliser.
 
-
+![ViewerLog](https://media.forgecdn.net/attachments/description/1566052/description_43f8d2e0-cec9-4acd-a41b-93795fb9a79a.png)
 
 # API Développeur – Construisez avec ViewerLog
 
@@ -301,4 +321,3 @@ Plutôt que de développer leur propre système de scan et de collecte, les dév
 Que vous développiez un outil d'inventaire, un gestionnaire de personnages, un addon de métiers ou un projet complètement différent, ViewerLog vous fournit les fondations nécessaires.
 
 **ViewerLog est le cœur. Votre addon décide quoi faire des données.**
-
