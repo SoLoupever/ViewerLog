@@ -6,9 +6,6 @@
 </p>
 
 ***
-[![GitHub](https://media.forgecdn.net/attachments/description/1566052/description_125fe186-3581-4ec5-8929-15b5d8f93f4e.png)](https://github.com/SoLoupever/ViewerLog) [![CurseForge](https://media.forgecdn.net/attachments/description/1566052/description_0b78121a-a325-47da-8ef4-f0f56cfeb301.png)](https://www.curseforge.com/wow/addons/viewerlog) [![Discord](https://media.forgecdn.net/attachments/description/1566052/description_bd3989f6-7dba-43f8-b3ee-89a50a275c41.png)](https://discord.gg/2gfEKGAT46)
-
-***
 
 ![ViewerLog](https://media.forgecdn.net/attachments/description/1566052/description_120e9489-8569-43f5-8e00-fba21663a50c.png)
 
