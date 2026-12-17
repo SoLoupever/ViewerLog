@@ -83,6 +83,7 @@ local function BuildPanel()
 
     local titleFS = panel:CreateFontString(nil, "OVERLAY", "GameFontNormalHuge")
     titleFS:SetPoint("TOPLEFT", 16, -14)
+    if ns.UI.BuildSignature then ns.UI.BuildSignature(panel, titleFS) end
 
     local closeBtn = ns.UI.Button(panel, 30, 30, "X")
     closeBtn:SetPoint("TOPRIGHT", -12, -12)

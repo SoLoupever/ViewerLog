@@ -36,6 +36,7 @@ ns.locales["frFR"] = {
     PREVIEW_REALM_SAMPLE = "Royaume",
     PREVIEW_GUILD_SAMPLE = "NomGuilde",
 
+    TITLE_BY = "by %s",
     DISCORD_BTN_LABEL   = "Discord",
     DISCORD_BTN_TIP     = "Rejoindre le serveur Discord de ViewerLog",
     DISCORD_HINT        = "Sélectionne tout (Ctrl+A) puis copie (Ctrl+C).",

@@ -34,6 +34,7 @@ ns.locales["enUS"] = {
     PREVIEW_REALM_SAMPLE = "Realm",
     PREVIEW_GUILD_SAMPLE = "GuildName",
 
+    TITLE_BY = "by %s",
     DISCORD_BTN_LABEL   = "Discord",
     DISCORD_BTN_TIP     = "Join the ViewerLog Discord server",
     DISCORD_HINT        = "Select all (Ctrl+A) then copy (Ctrl+C).",
