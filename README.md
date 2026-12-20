@@ -71,7 +71,6 @@ Handles item scanning, inventory and storage information, guild bank data, curre
 
 It provides the data and functionality needed to track items across your characters and display that information directly in tooltips.
 
-[View ViewerLog-Inventory on CurseForge](https://www.curseforge.com/wow/addons/viewerlog-inventory)
 
 ### ViewerLog-Character
 
@@ -95,7 +94,6 @@ Handles character-related information, including:
 - Reminders and calendar events.
 - Mail-related information.
 
-[View ViewerLog-Character on CurseForge](https://www.curseforge.com/wow/addons/viewerlog-character)
 
 ### ViewerLog-Professions
 
@@ -115,7 +113,6 @@ Handles profession and recipe data across all supported expansions.
 
 It includes profession scanning for every character, recipe collection and organization by expansion, as well as housing recipes and decorations.
 
-[View ViewerLog-Professions on CurseForge](https://www.curseforge.com/wow/addons/viewerlog-professions)
 
 **You don't need to install every module.** Simply install the dependencies required by the features or addons you want to use.
 
