@@ -204,7 +204,6 @@ Gère le scan des objets, les informations d'inventaire et de stockage, les donn
 
 Il fournit les données et fonctionnalités nécessaires au suivi des objets de vos personnages et à leur affichage directement dans les infobulles.
 
-[Voir ViewerLog-Inventory sur CurseForge](https://www.curseforge.com/wow/addons/viewerlog-inventory)
 
 ### ViewerLog-Character
 
@@ -228,7 +227,6 @@ Gère les informations liées aux personnages, notamment :
 - Les rappels et événements du calendrier.
 - Les informations liées aux courriers.
 
-[Voir ViewerLog-Character sur CurseForge](https://www.curseforge.com/wow/addons/viewerlog-character)
 
 ### ViewerLog-Professions
 
@@ -248,7 +246,6 @@ Gère les données des métiers et des recettes de toutes les extensions prises 
 
 Il comprend le scan des métiers de chaque personnage, la collecte et le classement des recettes par extension, ainsi que les recettes et décorations de Housing.
 
-[Voir ViewerLog-Professions sur CurseForge](https://www.curseforge.com/wow/addons/viewerlog-professions)
 
 **Vous n'avez pas besoin d'installer tous les modules.** Installez simplement les dépendances nécessaires aux fonctionnalités ou aux addons que vous souhaitez utiliser.
 
