@@ -69,7 +69,9 @@ ui\CharacterList.lua
 ui\GuildList.lua
 ui\Signature.lua
 ui\Panel.lua
+ui\Launcher.lua
 ui\Minimap.lua
+ui\Broker.lua
 
 ## L'infobulle d'objet est désormais un addon séparé : ViewerLog_Tooltip
 ## (activable/désactivable dans la section Dépendances du panneau).

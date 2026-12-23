@@ -14,24 +14,10 @@ minimapFrame:SetScript("OnEvent", function(self)
     ViewerLogDB.settings         = ViewerLogDB.settings or {}
     ViewerLogDB.settings.minimap = ViewerLogDB.settings.minimap or {}
 
-    local ldbObj = {
-        type  = "launcher",
-        icon  = "Interface\\AddOns\\ViewerLog\\logo_vl.blp",
-        OnClick = function(_, btn)
-            if btn == "LeftButton" then
-                ns.UI.TogglePanel()
-            end
-        end,
-        OnTooltipShow = function(tt)
-            tt:AddLine("|cff9955ffViewer|r|cffccaaffLog|r")
-            tt:AddLine("|cff808080" .. ns.L("MINIMAP_TT_CLICK") .. "|r", 1, 1, 1)
-        end,
-    }
-
     local LibStub   = _G.LibStub
     local LibDBIcon = LibStub and LibStub("LibDBIcon-1.0", true)
-    if LibDBIcon then
-        LibDBIcon:Register("ViewerLog", ldbObj, ViewerLogDB.settings.minimap)
+    if LibDBIcon and ns.UI.launcher then
+        LibDBIcon:Register("ViewerLog", ns.UI.launcher, ViewerLogDB.settings.minimap)
     end
 
     -- Remplace l'ouverture Blizzard
