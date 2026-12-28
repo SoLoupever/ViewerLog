@@ -46,25 +46,46 @@ local LEGACY_MODULE_KEYS = {
     monnaie = { warbandGold = "warbandGold" },
 }
 
-ViewerLogDB.modules = ViewerLogDB.modules or {}
-
-for name, legacy in pairs(LEGACY_MODULE_KEYS) do
-    local mods = ViewerLogDB.modules
-    if type(legacy) == "string" then
-        if ViewerLogDB[legacy] ~= nil then
-            if mods[name] == nil then mods[name] = ViewerLogDB[legacy] end
-            ViewerLogDB[legacy] = nil
+-- Reprend value dans dst[key] sans écraser l'existant : si les deux sont des
+-- tables, seules les entrées manquantes sont ajoutées.
+local function Adopt(dst, key, value)
+    local current = dst[key]
+    if current == nil then
+        dst[key] = value
+    elseif type(current) == "table" and type(value) == "table" then
+        for k, v in pairs(value) do
+            if current[k] == nil then current[k] = v end
         end
-    else
-        for field, rootKey in pairs(legacy) do
-            local value = ViewerLogDB[rootKey]
-            if value ~= nil then
-                mods[name] = mods[name] or {}
-                if mods[name][field] == nil then mods[name][field] = value end
-                ViewerLogDB[rootKey] = nil
+    end
+end
+
+-- Appelée sur ADDON_LOADED (core/Events.lua) : les SavedVariables sont lues
+-- après l'exécution des fichiers, ViewerLogDB est encore vide avant.
+function ns.MigrateLegacyKeys()
+    local db = ViewerLogDB
+    db.modules = db.modules or {}
+    local mods = db.modules
+    local hadGuilds = db.guilds ~= nil
+
+    for name, legacy in pairs(LEGACY_MODULE_KEYS) do
+        if type(legacy) == "string" then
+            if db[legacy] ~= nil then
+                Adopt(mods, name, db[legacy])
+                db[legacy] = nil
+            end
+        else
+            for field, rootKey in pairs(legacy) do
+                if db[rootKey] ~= nil then
+                    mods[name] = mods[name] or {}
+                    Adopt(mods[name], field, db[rootKey])
+                    db[rootKey] = nil
+                end
             end
         end
     end
+
+    -- Guildes reprises : ViewerLog_Guild refait son dédoublonnage au login.
+    if hadGuilds then mods.guild.dedupVersion = nil end
 end
 
 -- true si la clé est un royaume de joueurs.

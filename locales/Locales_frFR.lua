@@ -1,7 +1,5 @@
 local addonName, ns = ...
 
-ns.locales = {}
-
 -- ── Français ─────────────────────────────────────────
 ns.locales["frFR"] = {
     -- ── Infobulle d'objet (addon ViewerLog_Tooltip) ─────────────
@@ -116,4 +114,3 @@ ns.locales["frFR"] = {
     VL_OPEN_SETTINGS_BTN = "Ouvrir les paramètres ViewerLog",
 }
 
-ns.L = ns.NewTranslator("VL", ns.locales)

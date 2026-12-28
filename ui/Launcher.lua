@@ -7,7 +7,7 @@ ns.UI.launcher = {
     type    = "launcher",
     label   = "ViewerLog",
     tocname = addonName,
-    icon    = "Interface\\AddOns\\ViewerLog\\logo_vl.blp",
+    icon    = "Interface\\AddOns\\ViewerLog\\assets\\logo_vl.blp",
     OnClick = function(_, btn)
         if btn == "LeftButton" and ns.UI.TogglePanel then
             ns.UI.TogglePanel()

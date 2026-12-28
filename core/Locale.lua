@@ -16,3 +16,7 @@ function ns.NewTranslator(tag, locales)
         return v or ("[" .. tag .. ":" .. tostring(key) .. "]")
     end
 end
+
+-- Textes du noyau : une table par langue, remplie par locales/*.lua.
+ns.locales = {}
+ns.L = ns.NewTranslator("VL", ns.locales)

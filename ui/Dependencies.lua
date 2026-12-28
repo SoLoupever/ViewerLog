@@ -46,9 +46,7 @@ local AVL_MODULES = {
 
 -- L'addon existe-t-il dans la liste (installé, activé ou non) ?
 local function AddonExists(name)
-    if not C_AddOns or not C_AddOns.GetAddOnInfo then return false end
-    local ok, info = pcall(C_AddOns.GetAddOnInfo, name)
-    return ok and info ~= nil
+    return C_AddOns and C_AddOns.DoesAddOnExist and C_AddOns.DoesAddOnExist(name) or false
 end
 
 -- État activé/désactivé. Plusieurs signatures essayées (l'API a changé de

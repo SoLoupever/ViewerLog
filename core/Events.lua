@@ -7,6 +7,7 @@ local addonName, ns = ...
 
 local frame = CreateFrame("Frame", "ViewerLog_EventFrame")
 
+frame:RegisterEvent("ADDON_LOADED")
 frame:RegisterEvent("PLAYER_LOGIN")
 frame:RegisterEvent("PLAYER_ENTERING_WORLD")
 frame:RegisterEvent("PLAYER_LEVEL_UP")
@@ -15,9 +16,14 @@ frame:RegisterEvent("PLAYER_LEAVING_WORLD")
 frame:RegisterEvent("PLAYER_GUILD_UPDATE")
 frame:RegisterEvent("GUILD_ROSTER_UPDATE")
 
-frame:SetScript("OnEvent", function(self, event)
+frame:SetScript("OnEvent", function(self, event, arg1)
 
-    if event == "PLAYER_LOGIN" then
+    if event == "ADDON_LOADED" then
+        if arg1 ~= addonName then return end
+        self:UnregisterEvent("ADDON_LOADED")
+        ns.MigrateLegacyKeys()
+
+    elseif event == "PLAYER_LOGIN" then
         ViewerLogDB.settings = ViewerLogDB.settings or {}
 
     elseif event == "PLAYER_ENTERING_WORLD" then

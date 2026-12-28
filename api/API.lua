@@ -1,36 +1,43 @@
 local addonName, ns = ...
 
--- API publique (lecture seule), accessible via _G.ViewerLogAPI.
--- Les données ne se modifient que via les scanners.
+-- Public API, available as _G.ViewerLogAPI. Full reference: docs/API.md.
+-- Returned tables are live references to the saved data: treat them as
+-- read-only. Only scanners write to them.
 
--- ── Utilitaires ───────────────────────────────────────────────────
+-- ── Helpers ───────────────────────────────────────────────────
 
 local function SplitKey(key)
     return key:match("^(.+)@(.+)$")
 end
 
--- ── État général ──────────────────────────────────────────────────
+-- ── General state ──────────────────────────────────────────────────
 
+--- True once the database table exists.
+---@return boolean
 function ns.IsReady()
     return ViewerLogDB ~= nil
 end
 
+--- Opens the ViewerLog settings panel (no effect before PLAYER_LOGIN).
 function ns.OpenOptionsPanel()
     if ns.OpenOptions then ns.OpenOptions() end
 end
 
--- ── Réglages ──────────────────────────────────────────────────────
--- Lecture seule de ViewerLogDB.settings, pour les dépendances qui n'ont
--- pas accès direct à ViewerLogDB (ex: flags "disableXxx" de ViewerLog_Reminder).
+-- ── Settings ──────────────────────────────────────────────────────
+--- Reads a user setting, falling back to its default value.
+---@param key string
+---@return any value nil when the setting is unset and has no default
 function ns.GetSetting(key)
     local v = ViewerLogDB.settings and ViewerLogDB.settings[key]
     if v == nil then return ns.SETTING_DEFAULTS[key] end
     return v
 end
 
--- ── Stockage par module ───────────────────────────────────────────
--- Table persistante propre à un module (ViewerLogDB.modules[name]), créée
--- à la demande. Un module n'écrit que dans la sienne.
+-- ── Per-module storage ───────────────────────────────────────────
+--- Persistent table owned by a module (ViewerLogDB.modules[name]), created on
+--- demand. A module must only write to its own table.
+---@param name string
+---@return table|nil data nil when name is not a non-empty string
 function ns.GetModuleData(name)
     if type(name) ~= "string" or name == "" then return nil end
     local mods = ViewerLogDB.modules
@@ -47,9 +54,13 @@ function ns.GetModuleData(name)
 end
 
 -- ── Callbacks ─────────────────────────────────────────────────────
--- Notifie les modules sans les connaître. Événements : CHARACTER_DELETED(realm, char).
+-- Events: CHARACTER_DELETED(realmName, charName).
 local listeners = {}
 
+--- Subscribes to a ViewerLog event. There is no way to unsubscribe.
+---@param event string
+---@param fn function
+---@return boolean registered false when an argument has the wrong type
 function ns.RegisterCallback(event, fn)
     if type(event) ~= "string" or type(fn) ~= "function" then return false end
     local list = listeners[event]
@@ -70,9 +81,10 @@ local function Fire(event, ...)
     end
 end
 
--- ── Personnages ───────────────────────────────────────────────────
+-- ── Characters ───────────────────────────────────────────────────
 
--- cb(charName, realmName, charData) pour chaque personnage connu.
+--- Calls cb once per known character, in no particular order.
+---@param cb fun(charName: string, realmName: string, charData: table)
 function ns.ForEachCharacter(cb)
     for realmName, realmData in pairs(ViewerLogDB) do
         if ns.IsRealm(realmName, realmData) then
@@ -83,7 +95,8 @@ function ns.ForEachCharacter(cb)
     end
 end
 
--- Liste des clés "Nom@Realm".
+--- Keys of all known characters, as "Name@Realm", in no particular order.
+---@return string[]
 function ns.GetAllCharacters()
     local list = {}
     for realmName, realmData in pairs(ViewerLogDB) do
@@ -98,19 +111,26 @@ function ns.GetAllCharacters()
     return list
 end
 
+---@param key string "Name@Realm"
+---@return table|nil charData
 function ns.GetCharacterByKey(key)
     local charName, realmName = SplitKey(key)
     if not charName then return nil end
     return ViewerLogDB[realmName] and ViewerLogDB[realmName][charName]
 end
 
+---@param charName string
+---@param realmName string
+---@return table|nil charData
 function ns.GetCharacter(charName, realmName)
     return ViewerLogDB[realmName] and ViewerLogDB[realmName][charName]
 end
 
--- Table du personnage, créée vide si inconnue. Pour la reprise de données
--- d'un autre addon (ex : ProfessionViewerLog) ; le scan normal passe par
--- GetCurrentCharData.
+--- Character table, created empty when unknown. Meant for importing data from
+--- another addon; scanners use GetCurrentCharData instead.
+---@param charName string
+---@param realmName string
+---@return table|nil charData nil when an argument is missing
 function ns.EnsureCharacter(charName, realmName)
     if not charName or not realmName then return nil end
     local realm = ViewerLogDB[realmName]
@@ -126,8 +146,9 @@ function ns.EnsureCharacter(charName, realmName)
     return data
 end
 
--- ── Personnage courant ────────────────────────────────────────────
+-- ── Current character ────────────────────────────────────────────
 
+---@return string|nil key "Name@Realm"
 function ns.GetCurrentCharacterKey()
     local player = UnitName("player")
     local realm  = GetRealmName()
@@ -137,19 +158,24 @@ function ns.GetCurrentCharacterKey()
     return nil
 end
 
--- ── Réputations ───────────────────────────────────────────────────
--- Format : { [factionID] = { name, reaction, standing, bottom, top,
---   isAccountWide, isMajor, renown, renownEarned, renownCap, maxRenown,
---   isUnlocked, paragonValue, paragonCap, paragonLevel, paragonReady,
---   updatedAt } }
+-- ── Reputations ───────────────────────────────────────────────────
+--- Reputations scanned by ViewerLog_Reput, keyed by factionID.
+--- Entry fields are listed in docs/API.md.
+---@param charName string
+---@param realmName string
+---@return table<number, table>|nil
 function ns.GetReputations(charName, realmName)
     local d = ns.GetCharacter(charName, realmName)
     return d and d.reputations
 end
 
--- ── Suppression ───────────────────────────────────────────────────
+-- ── Deletion ───────────────────────────────────────────────────
 
--- Supprime un perso et notifie les modules (CHARACTER_DELETED).
+--- Permanently deletes a character, then fires CHARACTER_DELETED.
+--- Argument order is realm first, unlike GetCharacter.
+---@param realm string
+---@param char string
+---@return boolean deleted
 function ns.DeleteCharacter(realm, char)
     if not realm or not char then return false end
     if ViewerLogDB[realm] and ViewerLogDB[realm][char] then
@@ -163,11 +189,9 @@ function ns.DeleteCharacter(realm, char)
     return false
 end
 
--- ── Table d'API publique ──────────────────────────────────────────
--- Peuple _G.ViewerLogAPI (créée vide par core/Init.lua). Seules ces
--- fonctions sont exposées ; le namespace interne (ns) reste privé.
--- GetCurrentCharData est exposée pour les dépendances (Items / Guild / Reput /
--- Professions), qui ont leur propre ns.
+-- ── Public API table ──────────────────────────────────────────────
+-- Fills _G.ViewerLogAPI (created empty by core/Init.lua). Only these functions
+-- are exposed; the internal namespace (ns) stays private.
 local pub = _G.ViewerLogAPI
 pub.API_VERSION                 = ns.API_VERSION
 pub.L                           = ns.L
@@ -188,6 +212,5 @@ pub.GetModuleData               = ns.GetModuleData
 pub.DeleteCharacter             = ns.DeleteCharacter
 pub.GetCurrentCharacterKey      = ns.GetCurrentCharacterKey
 pub.GetReputations              = ns.GetReputations
--- Fonctions des modules (GetBags, GetGold, GetEstimatedRestedPct, GetAllGuilds,
--- ScanReputations, RegisterProfessionsCallback…) ne sont plus posées ici : chaque dépendance les ajoute elle-même sur cette table après
--- son chargement (garanti par RequiredDeps). Absentes si non installée.
+-- Optional modules add their own functions (GetBags, GetGold, ScanReputations...)
+-- to this table when they load. Test that a function exists before calling it.
