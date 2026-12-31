@@ -15,6 +15,31 @@ local RESIZE_MIN_H, RESIZE_MAX_H = 680, 1500
 
 local panel, tabs
 
+-- ── Taille à l'écran et position mémorisée ────────────────────────
+-- Panneau plus haut que l'écran : réduit à l'échelle (mise en page intacte).
+-- Position enregistrée en unités UIParent (indépendante de l'échelle).
+local function ApplyGeometry()
+    local scale = math.min(1, (UIParent:GetHeight() - 20) / panel:GetHeight())
+    if scale <= 0 then scale = 1 end
+    panel:SetScale(scale)
+
+    local x, y = ns.UI.GetSetting("panelX"), ns.UI.GetSetting("panelY")
+    panel:ClearAllPoints()
+    if x and y then
+        panel:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", x / scale, y / scale)
+    else
+        panel:SetPoint("TOPRIGHT", Minimap, "TOPLEFT", -8, 0)
+    end
+end
+
+local function SavePosition()
+    local x, y = panel:GetLeft(), panel:GetTop()
+    if not x or not y then return end
+    local scale = panel:GetScale()
+    ns.UI.SetSetting("panelX", x * scale)
+    ns.UI.SetSetting("panelY", y * scale)
+end
+
 -- ── Onglet Général : infobulle, rappels, listes persos / guildes ──
 local function BuildGeneralPage(page)
     local tt  = ns.UI.BuildTooltipSection(page)
@@ -69,9 +94,13 @@ local function BuildPanel()
     panel:EnableMouse(true)
     panel:RegisterForDrag("LeftButton")
     panel:SetScript("OnDragStart", function(s) s:StartMoving() end)
-    panel:SetScript("OnDragStop",  function(s) s:StopMovingOrSizing() end)
+    panel:SetScript("OnDragStop",  function(s)
+        s:StopMovingOrSizing()
+        s:SetUserPlaced(false) -- position gérée par nos réglages
+        SavePosition()
+    end)
     panel:SetClampedToScreen(true)
-    panel:SetPoint("TOPRIGHT", Minimap, "TOPLEFT", -8, 0)
+    ApplyGeometry()
     panel:Hide()
     table.insert(UISpecialFrames, "VL_MinimapPanel")
 
@@ -116,9 +145,10 @@ local function BuildPanel()
         titleFS:SetText(string.format("|c%sVIEWER|r|c%sLOG|r", C.titleA, C.titleB))
     end)
 
-    ns.UI.MakeResizeGrip(panel, RESIZE_MIN_W, RESIZE_MIN_H, RESIZE_MAX_W, RESIZE_MAX_H)
+    ns.UI.MakeResizeGrip(panel, RESIZE_MIN_W, RESIZE_MIN_H, RESIZE_MAX_W, RESIZE_MAX_H, SavePosition)
 
     panel:SetScript("OnShow", function()
+        ApplyGeometry()
         if tabs.Current() then tabs.Refresh() else tabs.Select("general") end
     end)
 

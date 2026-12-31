@@ -73,6 +73,24 @@ local function SetAddonEnabled(name, enabled)
     return (pcall(fn, name))
 end
 
+local function Notify(key)
+    print("|cff9955ff[ViewerLog]|r " .. ns.L(key))
+end
+
+-- ViewerLog_Tooltip dépend de ViewerLog_Items (cf. son .toc) : on le signale.
+local function HandleItemsDependency(name, enabled)
+    if name == "ViewerLog_Items" and not enabled then
+        if AddonExists("ViewerLog_Tooltip") and AddonIsEnabled("ViewerLog_Tooltip") then
+            Notify("DEP_ITEMS_OFF_NOTE")
+        end
+    elseif name == "ViewerLog_Tooltip" and enabled then
+        if AddonExists("ViewerLog_Items") and not AddonIsEnabled("ViewerLog_Items") then
+            SetAddonEnabled("ViewerLog_Items", true)
+            Notify("DEP_ITEMS_ON_NOTE")
+        end
+    end
+end
+
 -- Une ligne = une checkbox (même composant que les réglages infobulles).
 -- Grisée et décochée si le module n'est pas installé.
 -- refreshOther : callback appelé après une bascule pour resynchroniser
@@ -88,6 +106,7 @@ local function BuildVLRow(parent, anchor, offX, offY, mod, refreshOther)
         function() return installed and AddonIsEnabled(mod.vlName) end,
         function(v)
             SetAddonEnabled(mod.vlName, v)
+            HandleItemsDependency(mod.vlName, v)
             -- Cascade (désactivation) et symétrie (réactivation) vers Alt.
             if mod.avlName then SetAddonEnabled(mod.avlName, v) end
             if refreshOther then refreshOther() end
@@ -168,9 +187,11 @@ function ns.UI.BuildDependenciesSection(page)
     end
 
     local depVLRows = {}
+    local Refresh -- définie plus bas (les deux colonnes)
+    local function RefreshBoth() Refresh() end
     local prevRow = leftTopAnchor
     for i, mod in ipairs(VL_MODULES) do
-        depVLRows[i] = BuildVLRow(depBox, prevRow, 0, (i == 1) and 0 or -8, mod, RefreshAVLRows)
+        depVLRows[i] = BuildVLRow(depBox, prevRow, 0, (i == 1) and 0 or -8, mod, RefreshBoth)
         prevRow = depVLRows[i]
     end
 
@@ -181,7 +202,7 @@ function ns.UI.BuildDependenciesSection(page)
         prevRow = depAVLRows[i]
     end
 
-    local function Refresh()
+    function Refresh()
         for i, mod in ipairs(VL_MODULES) do
             local cb = depVLRows[i]
             local installed = AddonExists(mod.vlName)

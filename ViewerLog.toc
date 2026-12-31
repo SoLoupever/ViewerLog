@@ -2,7 +2,7 @@
 ## Title: ViewerLog
 ## Notes: Gestionnaire d'inventaire multi-personnages avec infobulles enrichies
 ## Author: SoLoup_ever
-## Version: 1.3.0
+## Version: 1.3.2
 ## IconTexture: Interface\AddOns\ViewerLog\assets\logo_vl.blp
 ## SavedVariables: ViewerLogDB
 ## X-Curse-Project-ID:1566052
@@ -39,6 +39,7 @@ locales\Locales_ruRU.lua
 locales\Locales_koKR.lua
 locales\Locales_zhCN.lua
 locales\Locales_zhTW.lua
+locales\Extra.lua
 
 ## ── NOYAU ─────────────────────────────────────────────────────────
 core\Init.lua

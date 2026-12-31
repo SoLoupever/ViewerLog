@@ -134,8 +134,7 @@ SlashCmdList["VIEWERLOG"] = function(msg)
         end
 
     elseif msg == "guild" then
-        if vlAPI and vlAPI.ScanGuildBank then
-            vlAPI.ScanGuildBank()
+        if vlAPI and vlAPI.ScanGuildBank and vlAPI.ScanGuildBank() then
             print("|cff9955ff[ViewerLog]|r " .. ns.L("SLASH_GUILD_SCAN_STARTED"))
         else
             print("|cff9955ff[ViewerLog]|r " .. ns.L("SLASH_GUILD_NONE_OPEN"))
